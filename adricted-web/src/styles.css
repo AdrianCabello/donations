@@ -1,0 +1,56 @@
+/* You can add global styles to this file, and also import other style files */
+@import "tailwindcss";
+
+/* Fix overscroll background color for iOS/macOS */
+html {
+  background-color: black;
+  overscroll-behavior: none;
+}
+
+body {
+  background-color: black;
+  overscroll-behavior: none;
+}
+
+/* Responsive styles for mobile */
+@media (max-width: 768px) {
+  .hero-container {
+    gap: 2.5rem;
+  }
+  
+  .hero-logo {
+    max-width: 80%;
+  }
+  
+  .hero-button {
+    padding: 0.875rem 1.75rem;
+    font-size: 1rem;
+  }
+
+  /* Bio component responsive styles */
+  .bio-section {
+    padding: 4rem 0;
+  }
+
+  .bio-content {
+    padding: 0 1rem;
+  }
+
+  .bio-text-container {
+    padding: 1.5rem 2rem;
+  }
+
+  .bio-text {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .bio-image {
+    order: -1;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+}

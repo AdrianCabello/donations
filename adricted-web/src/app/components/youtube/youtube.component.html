@@ -1,0 +1,104 @@
+<section class="py-20 bg-gradient-to-br from-gray-900 via-black to-gray-800 text-white min-h-screen" id="youtube">
+  <div class="max-w-7xl mx-auto px-4">
+    <!-- Header -->
+    <div class="text-center mb-16">
+      <h2 class="text-5xl md:text-7xl font-bold mb-6 tracking-tight">
+        <span class="bg-gradient-to-r from-blue-400 via-blue-500 to-blue-600 bg-clip-text text-transparent">
+          Videos
+        </span>
+      </h2>
+      <div class="w-24 h-1 bg-gradient-to-r from-blue-500 to-blue-600 mx-auto rounded-full"></div>
+    </div>
+
+    <!-- Loading State -->
+    <div *ngIf="loading" class="text-center py-20">
+      <div class="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500"></div>
+      <p class="mt-4 text-white/80">Cargando videos...</p>
+    </div>
+
+    <!-- Error State -->
+    <div *ngIf="error && !loading" class="text-center py-20">
+      <div class="text-blue-400 text-6xl mb-4">⚠️</div>
+      <h3 class="text-2xl font-bold mb-2">Error al cargar videos</h3>
+      <p class="text-white/80 mb-6">No se pudieron cargar los videos de YouTube.</p>
+      <a href="https://youtube.com/@adricted" target="_blank"
+        class="inline-flex items-center gap-3 px-6 py-3 text-white bg-blue-600 hover:bg-blue-700 rounded-full transition-all duration-300">
+        <i class="fab fa-youtube text-xl"></i>
+        <span>Ver canal</span>
+      </a>
+    </div>
+
+    <!-- Content -->
+    <div *ngIf="!loading && !error">
+
+
+      <!-- Videos Grid -->
+      <div *ngIf="videos.length > 0" class="mb-12">
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div *ngFor="let video of videos"
+            class="bg-black/40 backdrop-blur-sm border border-white/10 rounded-xl overflow-hidden hover:transform hover:scale-105 transition-all duration-300">
+
+            <!-- YouTube Player -->
+            <div class="relative aspect-video bg-gray-800">
+              <iframe [src]="video.embedUrl" [title]="video.title" class="w-full h-full border-0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+              </iframe>
+            </div>
+
+            <!-- Video Info -->
+            <div class="p-6">
+              <h4 class="text-lg font-semibold mb-2 line-clamp-2">{{ video.title }}</h4>
+              <p class="text-white/60 text-sm mb-3">{{ video.publishedAt }}</p>
+              <p class="text-white/80 text-sm line-clamp-3">{{ video.description }}</p>
+
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Shorts Grid -->
+      <div *ngIf="shorts.length > 0" class="mb-12">
+        <!-- Header -->
+        <div class="text-center mb-16">
+          <h2 class="text-5xl md:text-7xl font-bold mb-6 tracking-tight">
+            <span class="bg-gradient-to-r from-blue-400 via-blue-500 to-blue-600 bg-clip-text text-transparent">
+              Drops
+            </span>
+          </h2>
+          <div class="w-24 h-1 bg-gradient-to-r from-blue-500 to-blue-600 mx-auto rounded-full"></div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div *ngFor="let short of shorts"
+            class="bg-black/40 backdrop-blur-sm border border-white/10 rounded-xl overflow-hidden hover:transform hover:scale-105 transition-all duration-300">
+
+            <!-- YouTube Short Player -->
+            <div class="relative aspect-[9/16] bg-gray-800">
+              <iframe [src]="short.embedUrl" [title]="short.title" class="w-full h-full border-0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+              </iframe>
+            </div>
+
+            <!-- Short Info -->
+            <div class="p-4">
+              <h4 class="text-sm font-semibold mb-2 line-clamp-2">{{ short.title }}</h4>
+              <p class="text-white/60 text-xs mb-2">{{ short.publishedAt }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div class="text-center">
+        <a href="https://youtube.com/@adricted" target="_blank"
+          class="inline-flex items-center gap-3 px-8 py-4 text-lg font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-full transition-all duration-300 transform hover:scale-105">
+          <i class="fab fa-youtube text-xl"></i>
+          <span>Ver más videos</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
