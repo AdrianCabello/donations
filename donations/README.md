@@ -41,6 +41,18 @@ La aplicación estará disponible en `http://localhost:4200`
 - Tailwind CSS
 - TypeScript (strict mode)
 
+## Deploy (GitHub Pages)
+
+Hay un workflow de GitHub Actions en `.github/workflows/deploy-donations.yml` que hace build y deploy a GitHub Pages en cada push a `main`/`master` (solo si cambia algo en `donations/`).
+
+**Para activarlo:**
+
+1. En el repo → **Settings** → **Pages**
+2. **Source**: elegí **GitHub Actions**
+3. El workflow sube el artifact y hace deploy; la URL quedará en **Environments** → **github-pages**
+
+Las rutas `/`, `/screen` y `/admin` funcionan al refrescar gracias al `404.html` (copia de `index.html`) que se genera en el build.
+
 ## Uso
 
 1. Abre `/admin` en una pestaña para gestionar las donaciones
