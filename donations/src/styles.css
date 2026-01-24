@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+      Roboto, Oxygen, Ubuntu, Cantarell, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+    background: #06070A;
+    color: #F3F4F6;
+  }
+}
+
+@layer components {
+  .brand-panel {
+    @apply bg-brand-panel/90 border border-brand-line rounded-2xl shadow-poster;
+  }
+
+  .brand-input {
+    @apply w-full px-4 py-2 rounded-xl bg-brand-panel2/80 border border-brand-line text-brand-text placeholder:text-brand-muted/70;
+    @apply focus:outline-none focus:ring-2 focus:ring-brand-neon/40 focus:border-brand-neon/60;
+  }
+
+  .brand-button {
+    @apply inline-flex items-center justify-center rounded-xl px-6 py-3 font-semibold;
+    @apply bg-brand-neon text-black hover:bg-brand-neon2 transition-colors;
+    @apply focus:outline-none focus:ring-2 focus:ring-brand-neon/50;
+  }
+}
+
+/* Subtle vignette + glow reminiscent of the poster */
+.brand-vignette {
+  background:
+    radial-gradient(1200px 700px at 50% 25%, rgba(57,211,83,0.12), transparent 60%),
+    radial-gradient(800px 500px at 15% 80%, rgba(57,211,83,0.08), transparent 55%),
+    radial-gradient(900px 600px at 85% 85%, rgba(0,0,0,0.85), rgba(0,0,0,0.95));
+}
