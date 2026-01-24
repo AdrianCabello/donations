@@ -1,59 +1,60 @@
-# Rakium
+# Donaciones - Evento Solidario
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.0.1.
+Sistema web para gestionar donaciones de un evento solidario con proyección en pantalla y panel de administración.
 
-## Development server
+## Características
 
-To start a local development server, run:
+- **Pantalla de Proyección** (`/screen`): Muestra QR para donaciones, total recaudado y notificaciones en vivo
+- **Panel de Administración** (`/admin`): Gestión completa de donaciones, configuración del QR y monto inicial
+- **Sincronización en tiempo real**: Usa BroadcastChannel para sincronizar entre pestañas/ventanas
+- **Persistencia**: Todos los datos se guardan en localStorage
+- **Signals de Angular**: Implementado con Angular Signals para reactividad
 
-```bash
-ng serve
-```
+## Requisitos
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- Node.js 18+
+- npm o yarn
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Instalación
 
 ```bash
-ng generate --help
+npm install
 ```
 
-## Building
-
-To build the project run:
+## Desarrollo
 
 ```bash
-ng build
+npm start
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+La aplicación estará disponible en `http://localhost:4200`
 
-## Running unit tests
+## Rutas
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+- `/screen` - Pantalla de proyección para mostrar al público
+- `/admin` - Panel de administración para gestionar donaciones
 
-```bash
-ng test
-```
+## Tecnologías
 
-## Running end-to-end tests
+- Angular 19 (Standalone)
+- Angular Signals
+- Tailwind CSS
+- TypeScript (strict mode)
 
-For end-to-end (e2e) testing, run:
+## Deploy (GitHub Pages)
 
-```bash
-ng e2e
-```
+Hay un workflow de GitHub Actions en `.github/workflows/deploy-donations.yml` que hace build y deploy a GitHub Pages en cada push a `main`/`master` (solo si cambia algo en `donations/`).
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+**Para activarlo:**
 
-## Additional Resources
+1. En el repo → **Settings** → **Pages**
+2. **Source**: elegí **GitHub Actions**
+3. El workflow sube el artifact y hace deploy; la URL quedará en **Environments** → **github-pages**
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Las rutas `/`, `/screen` y `/admin` funcionan al refrescar gracias al `404.html` (copia de `index.html`) que se genera en el build.
+
+## Uso
+
+1. Abre `/admin` en una pestaña para gestionar las donaciones
+2. Abre `/screen` en otra pestaña (o proyecta en pantalla) para mostrar al público
+3. Las donaciones agregadas en `/admin` se reflejarán automáticamente en `/screen`
