@@ -1,4 +1,5 @@
-import { Component, effect, inject, OnDestroy, signal } from '@angular/core';
+import { Component, inject, OnDestroy, signal } from '@angular/core';
+import { Subscription } from 'rxjs';
 import { DonationsStoreService } from '../../../services/donations-store.service';
 import { CommonModule } from '@angular/common';
 
@@ -7,6 +8,7 @@ import { CommonModule } from '@angular/common';
     standalone: true,
     imports: [CommonModule],
     template: `
+    <div class="relative">
     <div class="min-h-screen relative overflow-hidden bg-brand-bg text-brand-text flex flex-col items-center justify-center px-4 py-6 md:px-8 md:py-8">
       <!-- Background glow -->
       <div class="pointer-events-none absolute inset-0 opacity-60">
@@ -50,9 +52,7 @@ import { CommonModule } from '@angular/common';
           Recaudado
         </p>
         <p class="text-4xl md:text-6xl font-extrabold drop-shadow-[0_12px_30px_rgba(0,0,0,0.65)]">
-          <span class="coin-number inline-block will-change-transform" [class.animate-coin-flip]="totalFlipActive()">
-            &#36;{{ total() | number: '1.0-0' }}
-          </span>
+          &#36;{{ total() | number: '1.0-0' }}
         </p>
       </div>
 
@@ -84,47 +84,35 @@ import { CommonModule } from '@angular/common';
         </div>
       </div>
 
-      <!-- Última Donación / Toast -->
-      @if (showAnnouncement() && lastAnnouncement(); as announcement) {
-        <div 
-          class="announcement-toast fixed bottom-8 left-1/2 transform -translate-x-1/2 bg-brand-panel/95 text-brand-text border border-brand-neon/40 px-8 py-4 rounded-2xl shadow-poster text-2xl md:text-3xl font-semibold z-50 animate-slide-up"
-        >
-          {{ announcement.text }}
-        </div>
-      }
       </div>
+    </div>
+
+    <!-- Toast "Muchas gracias" en el centro (2s). Solo cuando llega evento por BroadcastChannel. -->
+    @if (showAnnouncement() && toastText()) {
+      <div class="fixed inset-0 flex items-center justify-center z-50 pointer-events-none">
+        <div 
+          class="announcement-toast bg-brand-panel/95 text-brand-text border border-brand-neon/40 px-8 py-4 rounded-2xl shadow-poster text-2xl md:text-3xl font-semibold animate-slide-up"
+        >
+          {{ toastText() }}
+        </div>
+      </div>
+    }
     </div>
   `,
     styles: [`
-    @keyframes slideUp {
+    @keyframes toastIn {
       from {
         opacity: 0;
-        transform: translate(-50%, 100px);
+        transform: scale(0.95);
       }
       to {
         opacity: 1;
-        transform: translate(-50%, 0);
+        transform: scale(1);
       }
     }
 
     .animate-slide-up {
-      animation: slideUp 0.5s ease-out;
-    }
-
-    @keyframes coinFlip {
-      0% { transform: perspective(900px) rotateX(0deg); }
-      45% { transform: perspective(900px) rotateX(180deg) scale(1.03); }
-      100% { transform: perspective(900px) rotateX(360deg); }
-    }
-
-    .animate-coin-flip {
-      animation: coinFlip 700ms cubic-bezier(0.2, 0.8, 0.2, 1);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .animate-coin-flip {
-        animation: none;
-      }
+      animation: toastIn 0.3s ease-out;
     }
   `]
 })
@@ -133,60 +121,28 @@ export class ScreenComponent implements OnDestroy {
 
     readonly qrImageUrl = this.store.qrImageUrl;
     readonly total = this.store.total;
-    readonly lastAnnouncement = this.store.lastAnnouncement;
 
     readonly showAnnouncement = signal(false);
-  readonly totalFlipActive = signal(false);
-  private prevTotal: number | null = null;
+    readonly toastText = signal('');
+
+    private sub: Subscription | null = null;
+    private hideTimeoutId: ReturnType<typeof setTimeout> | null = null;
 
     constructor() {
-        // Mostrar anuncio cuando cambia (incluye carga inicial) y auto-ocultar.
-        effect((onCleanup) => {
-            const announcement = this.lastAnnouncement();
-            if (!announcement) {
-                this.showAnnouncement.set(false);
-                return;
-            }
-
+        this.sub = this.store.onNewAnnouncement.subscribe((a) => {
+            if (this.hideTimeoutId) clearTimeout(this.hideTimeoutId);
+            this.toastText.set(a.text);
             this.showAnnouncement.set(true);
-            const id = window.setTimeout(() => {
+            this.hideTimeoutId = setTimeout(() => {
                 this.showAnnouncement.set(false);
-      }, 5000);
-
-            onCleanup(() => {
-                clearTimeout(id);
-            });
+                this.toastText.set('');
+                this.hideTimeoutId = null;
+            }, 2000);
         });
-
-    // Animación del total cuando aumenta (como "moneda" girando).
-    effect((onCleanup) => {
-      const current = this.total();
-      if (this.prevTotal === null) {
-        this.prevTotal = current;
-        return;
-      }
-
-      const prev = this.prevTotal;
-      this.prevTotal = current;
-
-      if (current <= prev) return;
-
-      this.totalFlipActive.set(false);
-      const startId = window.setTimeout(() => {
-        this.totalFlipActive.set(true);
-      }, 0);
-      const stopId = window.setTimeout(() => {
-        this.totalFlipActive.set(false);
-      }, 750);
-
-      onCleanup(() => {
-        clearTimeout(startId);
-        clearTimeout(stopId);
-      });
-    });
     }
 
     ngOnDestroy(): void {
-        // effect cleanup runs automatically
+        this.sub?.unsubscribe();
+        if (this.hideTimeoutId) clearTimeout(this.hideTimeoutId);
     }
 }

@@ -1,4 +1,5 @@
 import { Injectable, computed, signal } from '@angular/core';
+import { Subject } from 'rxjs';
 import { Donation, LastAnnouncement } from '../types/donation.types';
 
 const STORAGE_KEYS = {
@@ -37,6 +38,10 @@ export class DonationsStoreService {
 
   private broadcastChannel: BroadcastChannel | null = null;
 
+  /** Emitido solo al agregar un bono con mensaje o al recibir DONATION_ADDED por broadcast. Nunca al hidratar/cargar. */
+  private readonly newAnnouncement$ = new Subject<LastAnnouncement>();
+  readonly onNewAnnouncement = this.newAnnouncement$.asObservable();
+
   constructor() {
     this.initializeBroadcastChannel();
     this.hydrateFromStorage();
@@ -62,9 +67,15 @@ export class DonationsStoreService {
     }
   }
 
-  private handleBroadcastMessage(data: { type: string; payload?: unknown }): void {
+  private handleBroadcastMessage(data: { type: string; payload?: { donation?: unknown; announcement?: LastAnnouncement } }): void {
     switch (data.type) {
       case 'DONATION_ADDED':
+        this.hydrateFromStorage();
+        if (data.payload?.announcement) {
+          this._lastAnnouncement.set(data.payload.announcement);
+          this.newAnnouncement$.next(data.payload.announcement);
+        }
+        break;
       case 'DONATION_DELETED':
       case 'DONATIONS_CLEARED':
       case 'BASE_AMOUNT_CHANGED':
@@ -88,7 +99,6 @@ export class DonationsStoreService {
       localStorage.setItem(STORAGE_KEYS.BASE_AMOUNT, JSON.stringify(this._baseAmount()));
       localStorage.setItem(STORAGE_KEYS.QR_IMAGE_URL, JSON.stringify(this._qrImageUrl()));
       localStorage.setItem(STORAGE_KEYS.DONATIONS, JSON.stringify(this._donations()));
-      localStorage.setItem(STORAGE_KEYS.LAST_ANNOUNCEMENT, JSON.stringify(this._lastAnnouncement()));
     } catch (error) {
       console.error('Error persisting to localStorage:', error);
     }
@@ -127,13 +137,7 @@ export class DonationsStoreService {
         }
       }
 
-      const lastAnnouncementStr = localStorage.getItem(STORAGE_KEYS.LAST_ANNOUNCEMENT);
-      if (lastAnnouncementStr !== null) {
-        const value = JSON.parse(lastAnnouncementStr);
-        if (value && typeof value === 'object') {
-          this._lastAnnouncement.set(value);
-        }
-      }
+      // No hidratar lastAnnouncement: solo se muestra al agregar un bono nuevo (vía broadcast), no al cargar.
     } catch (error) {
       console.error('Error hydrating from localStorage:', error);
     }
@@ -171,6 +175,7 @@ export class DonationsStoreService {
 
     this._donations.update(donations => [...donations, donation]);
 
+    let announcement: LastAnnouncement | undefined;
     if (showMessage) {
       const amountPart = amount !== undefined && amount > 0
         ? ` - $${amount.toLocaleString('es-AR')}`
@@ -178,18 +183,17 @@ export class DonationsStoreService {
       const namePart = displayName ? ` ${displayName}` : '';
       const announcementText = `Muchas gracias${namePart}${amountPart}`;
 
-      const announcement: LastAnnouncement = {
+      announcement = {
         donationId: donation.id,
         text: announcementText,
         createdAt: new Date().toISOString(),
       };
-
       this._lastAnnouncement.set(announcement);
     } else {
       this._lastAnnouncement.set(null);
     }
     this.persist();
-    this.broadcast('DONATION_ADDED', { donation });
+    this.broadcast('DONATION_ADDED', { donation, announcement });
   }
 
   deleteDonation(id: string): void {
@@ -209,7 +213,6 @@ export class DonationsStoreService {
       localStorage.removeItem(STORAGE_KEYS.BASE_AMOUNT);
       localStorage.removeItem(STORAGE_KEYS.QR_IMAGE_URL);
       localStorage.removeItem(STORAGE_KEYS.DONATIONS);
-      localStorage.removeItem(STORAGE_KEYS.LAST_ANNOUNCEMENT);
     }
 
     this._baseAmount.set(0);
