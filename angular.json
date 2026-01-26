@@ -48,7 +48,7 @@
                 }
               ],
               "outputHashing": "all",
-              "baseHref": "/donations/"
+              "baseHref": "/"
             },
             "development": {
               "optimization": false,

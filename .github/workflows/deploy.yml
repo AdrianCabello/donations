@@ -31,10 +31,10 @@ jobs:
         run: npm ci
 
       - name: Build
-        run: npm run build -- --configuration production --base-href /donations/
+        run: npm run build -- --configuration production --base-href /
 
       - name: SPA 404 fallback for GitHub Pages
-        run: cp dist/donations/browser/index.html dist/donations/browser/404.html
+        run: cp dist/donations/browser/index.html dist/donations/browser/404.html || true
 
       - name: Setup Pages
         uses: actions/configure-pages@v4
