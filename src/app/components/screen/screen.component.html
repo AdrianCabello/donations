@@ -1,6 +1,6 @@
 <div class="relative">
   <!-- Header con logo Markama -->
-  <header class="w-full md:py-4 absolute top-0 left-0 right-0 z-10 bg-transparent border-b border-white/10 py-4">
+  <header [class]="isScrolled() ? 'w-full md:py-4 fixed top-0 left-0 right-0 z-50 bg-brand-bg/95 backdrop-blur-sm border-b border-white/10 py-4 transition-all duration-300' : 'w-full md:py-4 fixed top-0 left-0 right-0 z-50 bg-transparent border-b border-white/10 py-4 transition-all duration-300'">
     <div class="flex justify-center items-center">
       <img
         src="assets/markama%20logo%20@4x.png"

@@ -1,4 +1,4 @@
-import { Component, inject, OnDestroy, signal } from '@angular/core';
+import { Component, inject, OnDestroy, OnInit, signal } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { DonationsStoreService } from '../../../services/donations-store.service';
 import { CommonModule } from '@angular/common';
@@ -25,7 +25,7 @@ import { CommonModule } from '@angular/common';
     }
   `]
 })
-export class ScreenComponent implements OnDestroy {
+export class ScreenComponent implements OnInit, OnDestroy {
   private readonly store = inject(DonationsStoreService);
 
   readonly qrImageUrl = this.store.qrImageUrl;
@@ -33,9 +33,11 @@ export class ScreenComponent implements OnDestroy {
 
   readonly showAnnouncement = signal(false);
   readonly toastText = signal('');
+  readonly isScrolled = signal(false);
 
   private sub: Subscription | null = null;
   private hideTimeoutId: ReturnType<typeof setTimeout> | null = null;
+  private scrollListener?: () => void;
 
   constructor() {
     this.sub = this.store.onNewAnnouncement.subscribe((a) => {
@@ -50,8 +52,19 @@ export class ScreenComponent implements OnDestroy {
     });
   }
 
+  ngOnInit(): void {
+    this.scrollListener = () => {
+      const scrollY = window.scrollY || document.documentElement.scrollTop;
+      this.isScrolled.set(scrollY > 50);
+    };
+    window.addEventListener('scroll', this.scrollListener);
+  }
+
   ngOnDestroy(): void {
     this.sub?.unsubscribe();
     if (this.hideTimeoutId) clearTimeout(this.hideTimeoutId);
+    if (this.scrollListener) {
+      window.removeEventListener('scroll', this.scrollListener);
+    }
   }
 }
