@@ -21,26 +21,36 @@ import { CommonModule } from '@angular/common';
         Cooperadora Hospital <br> Emilio Ferreira
         </h1>
         
-        <div class="mb-6 text-center space-y-2">
-    
-          <div class="text-base md:text-lg text-brand-muted flex flex-col gap-1">
-            <p class="font-semibold">Compra tu bono y ayuda participando en el sorteo</p>
-            <p class="text-sm md:text-base">Con tu billetera virtual (Mercadopago, Modo, Tarjeta Naranja, Cuenta DNI)</p>
-            <p class="text-brand-neon/90 font-semibold">o transferí a <span class="text-brand-neon">OBRAS-2026</span></p>
-         
+        <div class="mb-6 text-center space-y-4">
+          <div class="text-base md:text-lg text-brand-muted flex flex-col gap-2">
+            <p class="font-semibold">Colabora con la compra de un bono y participa por sorteos:</p>
           </div>
+          
+          <div class="my-8">
+            <p class="text-sm md:text-base text-brand-muted mb-3">Las compras son por transferencia a:</p>
+            <div class="bg-brand-panel/80 border-2 border-brand-neon/50 rounded-2xl px-8 py-6 shadow-[0_0_30px_rgba(57,211,83,0.3)]">
+              <p class="text-5xl md:text-7xl font-extrabold text-brand-neon tracking-wider drop-shadow-[0_8px_20px_rgba(57,211,83,0.5)]">
+                OBRAS-2026
+              </p>
+            </div>
+          </div>
+          
           <p class="text-lg md:text-xl text-brand-neon font-bold">
             Valor: $4.000
           </p>
-        </div>
-
-        <div class="mb-6">
-          <div class="flex items-center justify-center w-64 h-64 md:w-72 md:h-72 bg-white rounded-xl mx-auto">
-            @if (qrImageUrl(); as url) {
-              <img [src]="url" alt="QR para comprar bono" class="w-full h-full object-contain p-2" />
-            } @else {
-              <p class="text-gray-600 text-center">QR no configurado</p>
-            }
+          
+          <div class="mt-6 bg-brand-panel/60 border border-brand-line/80 rounded-xl px-6 py-4">
+            <p class="text-sm md:text-base text-brand-text font-semibold">
+              Para poder participar manda el comprobante a 
+              <a 
+                href="https://instagram.com/markamaprod" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                class="text-brand-neon font-extrabold hover:text-brand-neon2 transition-colors underline"
+              >
+                &#64;markamaprod
+              </a>
+            </p>
           </div>
         </div>
 
