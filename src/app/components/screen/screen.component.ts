@@ -17,6 +17,9 @@ import { CommonModule } from '@angular/common';
       </div>
 
       <div class="relative w-full max-w-3xl flex flex-col items-center">
+        <h2 class="text-xl md:text-2xl font-bold text-center text-brand-neon/90 mb-3 drop-shadow-[0_8px_20px_rgba(57,211,83,0.4)]">
+          Evento Solidario
+        </h2>
         <h1 class="text-3xl md:text-5xl font-extrabold text-center leading-tight drop-shadow-[0_12px_30px_rgba(0,0,0,0.65)] mb-6">
         Cooperadora Hospital <br> Emilio Ferreira
         </h1>
@@ -140,6 +143,56 @@ import { CommonModule } from '@angular/common';
         <p class="mt-5 md:mt-6 text-xs md:text-sm text-brand-muted/90 text-center leading-relaxed px-2">
           (Todas las gorras entregadas en los premios son especiales, estarán personalizadas por los artistas Montesano y Ricaldoni)
         </p>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="relative overflow-hidden bg-brand-bg text-brand-text py-8 md:py-12 px-4">
+      <div class="h-px w-full bg-white/10 mb-6"></div>
+      
+      <div class="relative w-full max-w-6xl mx-auto">
+        <!-- Top row: FRANCO and MARKAMA -->
+        <div class="flex flex-col md:flex-row justify-between items-center gap-6 md:gap-8 mb-8">
+          <!-- FRANCO De Benedictis -->
+          <div class="flex flex-col items-center md:items-start">
+            <div class="text-3xl md:text-4xl font-extrabold relative">
+              <span class="text-brand-neon drop-shadow-[0_0_8px_rgba(57,211,83,0.6)]" style="text-shadow: -2px -2px 0 white, 2px -2px 0 white, -2px 2px 0 white, 2px 2px 0 white, -2px 0 0 white, 2px 0 0 white, 0 -2px 0 white, 0 2px 0 white;">FRANCO</span>
+            </div>
+            <div class="text-lg md:text-xl font-semibold text-white mt-1" style="text-shadow: -1px -1px 0 #39d353, 1px -1px 0 #39d353, -1px 1px 0 #39d353, 1px 1px 0 #39d353, -1px 0 0 #39d353, 1px 0 0 #39d353, 0 -1px 0 #39d353, 0 1px 0 #39d353;">
+              De Benedictis
+            </div>
+          </div>
+
+          <!-- MARKAMA -->
+          <div class="flex items-center gap-1">
+            <span class="text-2xl md:text-3xl font-bold text-white">MARK</span>
+            <span class="text-2xl md:text-3xl font-bold text-white relative inline-block">
+              A
+              <span class="absolute -top-2 left-1/2 -translate-x-1/2 text-brand-neon text-base">🍃</span>
+            </span>
+            <span class="text-2xl md:text-3xl font-bold text-white">MA</span>
+          </div>
+        </div>
+
+        <!-- Bottom: Hospital logo and text -->
+        <div class="flex flex-col items-center gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 md:w-10 md:h-10 relative">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="#dc2626"/>
+                <line x1="6" y1="9" x2="18" y2="9" stroke="white" stroke-width="1.5"/>
+                <line x1="6" y1="11" x2="18" y2="11" stroke="white" stroke-width="1.5"/>
+                <line x1="6" y1="13" x2="18" y2="13" stroke="white" stroke-width="1.5"/>
+                <line x1="6" y1="15" x2="18" y2="15" stroke="white" stroke-width="1.5"/>
+              </svg>
+            </div>
+            <p class="text-white text-xs md:text-sm text-center leading-tight max-w-md">
+              Asociación Cooperadora<br>
+              Hospital Municipal Dr.<br>
+              'Emilio Ferreyra'
+            </p>
+          </div>
+        </div>
       </div>
     </div>
 
